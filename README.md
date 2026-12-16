@@ -44,12 +44,10 @@
 
 ## Избранные проекты
 
-| Проект | Задача и масштаб | Инструменты |
-| --- | --- | --- |
-| [GameDev Product Analytics](https://github.com/RuslanRoff/gamedev-product-analytics) | Онбординг и монетизация; 19 926 регистраций | Python, pandas |
-| [Power BI Financial Dashboard](https://github.com/RuslanRoff/power-bi-financial-dashboard) | Финансовая отчётность; 5 источников, 24 месяца | Power BI, DAX |
-| [E-commerce Unit Economics](https://github.com/RuslanRoff/ecommerce-unit-economics) | Окупаемость каналов; 5 878 заказов | Google Sheets |
-| [SQL Sales Analytics](https://github.com/RuslanRoff/sql-data-analytics) | Динамика выручки и новых B2B-клиентов | SQL, Power BI |
+<table>
+<tr><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/gamedev-product-analytics"><img src="https://raw.githubusercontent.com/RuslanRoff/gamedev-product-analytics/main/assets/cover.svg" alt="GameDev Product Analytics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/gamedev-product-analytics"><strong>GameDev Product Analytics</strong></a><br/>Онбординг и монетизация · 19 926 регистраций<br/><sub>Python · pandas</sub></td><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/power-bi-financial-dashboard"><img src="https://raw.githubusercontent.com/RuslanRoff/power-bi-financial-dashboard/main/assets/cover.svg" alt="Power BI Financial Dashboard" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/power-bi-financial-dashboard"><strong>Power BI Financial Dashboard</strong></a><br/>5 источников · 24 месяца<br/><sub>Power BI · DAX</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/ecommerce-unit-economics"><img src="https://raw.githubusercontent.com/RuslanRoff/ecommerce-unit-economics/main/assets/cover.svg" alt="E-commerce Unit Economics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/ecommerce-unit-economics"><strong>E-commerce Unit Economics</strong></a><br/>Окупаемость каналов · 5 878 заказов<br/><sub>Google Sheets</sub></td><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/sql-data-analytics"><img src="https://raw.githubusercontent.com/RuslanRoff/sql-data-analytics/main/assets/cover.svg" alt="SQL Sales Analytics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/sql-data-analytics"><strong>SQL Sales Analytics</strong></a><br/>Выручка и новые B2B-клиенты<br/><sub>SQL · Power BI</sub></td></tr>
+</table>
 
 Все четыре проекта — самостоятельные аналитические исследования. Коммерческие достижения приведены отдельно; конфиденциальные данные работодателя не публикуются.
 
