@@ -4,6 +4,7 @@
 
 **Data Analyst · Product Analytics · Marketing Analytics · BI**
 
+[![Resume PDF](https://img.shields.io/badge/Resume-PDF-596579?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/RuslanRoff/RuslanRoff/blob/main/Ruslan_Razudalov_Data_Analyst.pdf)
 [![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Feriet33)
 
 
