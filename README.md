@@ -5,7 +5,7 @@
 **Data Analyst · Product Analytics · Marketing Analytics · BI**
 
 [![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Feriet33)
-[![Email](https://img.shields.io/badge/Email-razudalov.rus%40bk.ru-596579?style=flat-square)](mailto:razudalov.rus@bk.ru)
+
 
 [Русский](#обо-мне) · [English](#about-me)
 
@@ -69,6 +69,6 @@ Explore the projects above for English documentation, analytical findings and or
 
 <div align="center">
 
-**Open to work** · [Telegram](https://t.me/Feriet33) · [razudalov.rus@bk.ru](mailto:razudalov.rus@bk.ru)
+**Open to work** · [Telegram](https://t.me/Feriet33)
 
 </div>
