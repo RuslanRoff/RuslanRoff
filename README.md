@@ -9,7 +9,7 @@
 [![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Feriet33)
 
 
-[Русский](#обо-мне) · [English](#about-me)
+[Обо мне](#обо-мне) · [Опыт](#коммерческий-опыт) · [Навыки](#технологический-стек) · [Проекты](#избранные-проекты) · [English](#about-me)
 
 </div>
 
@@ -30,6 +30,10 @@
 - Сократил время подготовки отчёта с 5 до 3 часов.
 - Сегментировал клиентов по каналам привлечения.
 
+![Коммерческие достижения: 18% → 24%; 5 → 3 часа](./assets/commercial-impact.svg)
+
+**Январь 2023 — август 2025:** аналитик данных, коллегия юристов «Финансист».
+
 ## Технологический стек
 
 ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square)
@@ -43,6 +47,15 @@
 ![Google Sheets](https://img.shields.io/badge/Google%20Sheets-188038?style=flat-square)
 
 **Методы:** CRM-аналитика, воронки, сегментация, когортный анализ, Retention, LTV, юнит-экономика, визуализация данных.
+
+### Практическое применение навыков
+
+| Компетенция | Практика | Проект |
+| --- | --- | --- |
+| SQL | JOIN, CTE, агрегации, оконные функции | [SQL Sales Analytics](https://github.com/RuslanRoff/sql-data-analytics) |
+| Python | Очистка, объединение, группировка, анализ событий | [GameDev](https://github.com/RuslanRoff/gamedev-product-analytics) |
+| BI | Модель отчёта, Power Query, DAX | [Financial Dashboard](https://github.com/RuslanRoff/power-bi-financial-dashboard) |
+| Табличная аналитика | ROI, ROMI, CPO, когортный анализ | [E-commerce](https://github.com/RuslanRoff/ecommerce-unit-economics) |
 
 ## Избранные проекты
 
