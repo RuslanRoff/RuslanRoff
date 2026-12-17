@@ -23,9 +23,7 @@
 
 ## Коммерческий опыт
 
-| 2,5+ года | 1 240 лидов | +6 п. п. | −40% |
-| :---: | :---: | :---: | :---: |
-| Опыт аналитики | Проанализировано | Изменение конверсии | Время подготовки отчёта |
+![2,5+ года опыта; 1 240 лидов; +6 п. п.; −40%](./assets/kpi-cards.svg)
 
 - Построил воронку от лида до договора и завершения процедуры.
 - Выявил проблемный этап между консультацией и договором. После внедрения рекомендации конверсия этапа выросла с 18% до 24% при сравнении двух восьминедельных периодов.
@@ -36,7 +34,11 @@
 
 **Январь 2023 — август 2025:** аналитик данных, коллегия юристов «Финансист».
 
+![Профессиональная хронология: 2023–2026](./assets/career-timeline.svg)
+
 ## Технологический стек
+
+![Product, Marketing, BI, Data](./assets/competency-map.svg)
 
 ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -62,8 +64,8 @@
 ## Избранные проекты
 
 <table>
-<tr><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/gamedev-product-analytics"><img src="https://raw.githubusercontent.com/RuslanRoff/gamedev-product-analytics/main/assets/cover.svg" alt="GameDev Product Analytics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/gamedev-product-analytics"><strong>GameDev Product Analytics</strong></a><br/>Онбординг и монетизация · 19 926 регистраций<br/><sub>Python · pandas</sub></td><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/power-bi-financial-dashboard"><img src="https://raw.githubusercontent.com/RuslanRoff/power-bi-financial-dashboard/main/assets/cover.svg" alt="Power BI Financial Dashboard" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/power-bi-financial-dashboard"><strong>Power BI Financial Dashboard</strong></a><br/>5 источников · 24 месяца<br/><sub>Power BI · DAX</sub></td></tr>
-<tr><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/ecommerce-unit-economics"><img src="https://raw.githubusercontent.com/RuslanRoff/ecommerce-unit-economics/main/assets/cover.svg" alt="E-commerce Unit Economics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/ecommerce-unit-economics"><strong>E-commerce Unit Economics</strong></a><br/>Окупаемость каналов · 5 878 заказов<br/><sub>Google Sheets</sub></td><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/sql-data-analytics"><img src="https://raw.githubusercontent.com/RuslanRoff/sql-data-analytics/main/assets/cover.svg" alt="SQL Sales Analytics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/sql-data-analytics"><strong>SQL Sales Analytics</strong></a><br/>Выручка и новые B2B-клиенты<br/><sub>SQL · Power BI</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/gamedev-product-analytics"><img src="./assets/card-gamedev-product-analytics.svg" alt="GameDev Product Analytics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/gamedev-product-analytics"><strong>GameDev Product Analytics</strong></a><br/>Онбординг и монетизация · 19 926 регистраций<br/><sub>Python · pandas</sub></td><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/power-bi-financial-dashboard"><img src="./assets/card-power-bi-financial-dashboard.svg" alt="Power BI Financial Dashboard" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/power-bi-financial-dashboard"><strong>Power BI Financial Dashboard</strong></a><br/>5 источников · 24 месяца<br/><sub>Power BI · DAX</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/ecommerce-unit-economics"><img src="./assets/card-ecommerce-unit-economics.svg" alt="E-commerce Unit Economics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/ecommerce-unit-economics"><strong>E-commerce Unit Economics</strong></a><br/>Окупаемость каналов · 5 878 заказов<br/><sub>Google Sheets</sub></td><td width="50%" valign="top"><a href="https://github.com/RuslanRoff/sql-data-analytics"><img src="./assets/card-sql-data-analytics.svg" alt="SQL Sales Analytics" width="100%"/></a><br/><a href="https://github.com/RuslanRoff/sql-data-analytics"><strong>SQL Sales Analytics</strong></a><br/>Выручка и новые B2B-клиенты<br/><sub>SQL · Power BI</sub></td></tr>
 </table>
 
 Все четыре проекта — самостоятельные аналитические исследования. Коммерческие достижения приведены отдельно; конфиденциальные данные работодателя не публикуются.
@@ -84,6 +86,8 @@ Explore the projects above for English documentation, analytical findings and or
 
 <div align="center">
 
-**Open to work** · [Telegram](https://t.me/Feriet33)
+**OPEN TO WORK · Data / Product / Marketing / BI**
+
+[![Resume PDF](https://img.shields.io/badge/Resume-PDF-596579?style=flat-square)](./Ruslan_Razudalov_Data_Analyst.pdf) [![hh.ru](https://img.shields.io/badge/hh.ru-Resume-D6001C?style=flat-square)](https://hh.ru/resume/a94b598dff100b60450039ed1f687973314638) [![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=flat-square)](https://t.me/Feriet33)
 
 </div>
