@@ -1,0 +1,169 @@
+{
+  "raw": {
+    "events_rows": 252334,
+    "purchases_rows": 5956,
+    "events_users": 74908,
+    "purchase_users": 5956,
+    "events_duplicates": 0,
+    "purchase_duplicates": 0,
+    "events_duplicate_ids": 0,
+    "purchase_duplicate_ids": 0,
+    "missing_level": 221248,
+    "missing_tutorial": 127231,
+    "purchase_missing": 0,
+    "purchase_unmatched": 0,
+    "purchase_users_repeated": 0,
+    "invalid_events": 133,
+    "invalid_registration": 35,
+    "invalid_purchases": 0,
+    "events_min": "2016-05-11T23:40:55",
+    "events_max": "2020-07-02T13:36:36",
+    "purchase_min": "2016-05-12T10:34:16",
+    "purchase_max": "2020-07-08T01:59:21"
+  },
+  "raw_event_types": {
+    "level_choice": {
+      "records": 31086,
+      "users": 31086
+    },
+    "pack_choice": {
+      "records": 21237,
+      "users": 21237
+    },
+    "registration": {
+      "records": 74908,
+      "users": 74908
+    },
+    "tutorial_finish": {
+      "records": 56537,
+      "users": 38212
+    },
+    "tutorial_start": {
+      "records": 68566,
+      "users": 44377
+    }
+  },
+  "cohort": {
+    "users": 19926,
+    "events": 66959,
+    "purchases": 1600,
+    "merged": 68559,
+    "invalid_times": 0,
+    "events_after_2018": 7,
+    "purchases_after_2018": 6,
+    "unique_payers": 1600,
+    "purchase_rows_repeat_user": 0
+  },
+  "reach": [
+    {
+      "event": "registration",
+      "records": 19926,
+      "users": 19926
+    },
+    {
+      "event": "tutorial_start",
+      "records": 18050,
+      "users": 11858
+    },
+    {
+      "event": "tutorial_finish",
+      "records": 14904,
+      "users": 10250
+    },
+    {
+      "event": "level_choice",
+      "records": 8342,
+      "users": 8342
+    },
+    {
+      "event": "pack_choice",
+      "records": 5737,
+      "users": 5737
+    },
+    {
+      "event": "purchase",
+      "records": 1600,
+      "users": 1600
+    }
+  ],
+  "merged_columns": [
+    "id",
+    "user_id",
+    "time",
+    "event_type",
+    "amount",
+    "selected_level",
+    "tutorial_id"
+  ],
+  "pivot_users": 19926,
+  "repeat_tutorial_users": 2755,
+  "groups": [
+    {
+      "key": "never",
+      "users": 8068,
+      "payers": 22,
+      "conversion": 0.272682
+    },
+    {
+      "key": "unfinished",
+      "users": 1608,
+      "payers": 131,
+      "conversion": 8.146766
+    },
+    {
+      "key": "completed",
+      "users": 10250,
+      "payers": 1447,
+      "conversion": 14.117073
+    },
+    {
+      "key": "not_completed",
+      "users": 9676,
+      "payers": 153,
+      "conversion": 1.581232
+    }
+  ],
+  "intervals": [
+    {
+      "start": "registration",
+      "end": "level_choice",
+      "completed_hours": 7.0935707831548385,
+      "unfinished_hours": 8.215986615821743,
+      "completed_n": 7501,
+      "unfinished_n": 743,
+      "delta_hours": 1.1224158326669045
+    },
+    {
+      "start": "level_choice",
+      "end": "pack_choice",
+      "completed_hours": 0.08837390520350336,
+      "unfinished_hours": 0.08480435774583617,
+      "completed_n": 5176,
+      "unfinished_n": 487,
+      "delta_hours": -0.003569547457667188
+    },
+    {
+      "start": "pack_choice",
+      "end": "purchase",
+      "completed_hours": 89.29990036857866,
+      "unfinished_hours": 93.24636344359627,
+      "completed_n": 1447,
+      "unfinished_n": 131,
+      "delta_hours": 3.946463075017604
+    },
+    {
+      "start": "registration",
+      "end": "purchase",
+      "completed_hours": 96.50090205789756,
+      "unfinished_hours": 101.548114927905,
+      "completed_n": 1447,
+      "unfinished_n": 131,
+      "delta_hours": 5.047212870007442
+    }
+  ],
+  "tutorial_mean_minutes": 12.230385365853659,
+  "tutorial_n": 10250,
+  "return_users": 1386,
+  "return_denominator": 8244,
+  "return_percent": 16.812227074235807
+}

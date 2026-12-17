@@ -1,0 +1,63 @@
+
+/* GameDev data lineage and reproducibility panel. */
+.gd-pipeline{--gd-blue:var(--project-color,#70a9e8);--gd-green:var(--accent);border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+html[data-theme=light] .gd-pipeline{--gd-blue:#2867a3}
+.gd-overview{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gd-overview .gd-basis{font-size:13px;color:var(--muted)}
+.gd-overview .gd-basis strong{color:var(--text);font-size:14px}
+.gd-overview a{font-size:13px;color:var(--gd-blue);font-weight:650}
+.gd-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.gd-pipeline .gd-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:11px 9px;border-radius:9px;min-width:0;text-align:left;background:var(--panel);min-height:84px;font:inherit}
+.gd-tab .gd-n{font:650 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);letter-spacing:.07em}
+.gd-tab .gd-tab-title{font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.gd-tab .gd-tab-metric{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gd-pipeline .gd-tab[aria-selected=true]{border-color:var(--gd-blue);box-shadow:inset 0 3px var(--gd-blue);background:var(--panel2)}
+.gd-tab[aria-selected=true] .gd-n,.gd-tab[aria-selected=true] .gd-tab-metric{color:var(--gd-blue)}
+.gd-panel{padding:20px;min-height:290px}
+.gd-panel h3{margin:0 0 8px;font-size:23px}
+.gd-panel h4{margin:19px 0 9px;font-size:15px;color:var(--text)}
+.gd-panel p{font-size:14px;margin:0 0 12px;color:var(--muted);line-height:1.55}
+.gd-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:15px 0}
+.gd-tile{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+.gd-tile strong{display:block;color:var(--gd-blue);line-height:1.1;font-size:clamp(20px,3vw,27px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.gd-tile span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.gd-tile small{display:block;margin-top:4px;font-size:11px;line-height:1.35;color:var(--muted)}
+.gd-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:12px 0;background:var(--bg)}
+.gd-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+.gd-table th,.gd-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gd-table th{color:var(--muted);font-size:11px;font-weight:650;background:var(--panel2);white-space:nowrap}
+.gd-table tr:last-child td{border-bottom:0}
+.gd-table td:not(:first-child){color:var(--text)}
+.gd-table code{font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.gd-bars{display:grid;gap:8px;margin:10px 0 16px}
+.gd-bar-row{display:grid;grid-template-columns:minmax(125px,1.05fr) minmax(70px,2fr) minmax(90px,.8fr);gap:10px;align-items:center}
+.gd-bar-label{font-size:13px;line-height:1.35;color:var(--text)}
+.gd-bar-track{height:13px;border-radius:4px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.gd-bar-fill{height:100%;border-radius:3px;background:var(--gd-blue);min-width:0}
+.gd-bar-fill.positive{background:var(--gd-green)}
+.gd-bar-value{text-align:right;font-size:13px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.gd-bar-sub{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.gd-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.gd-pipeline .gd-control,.gd-pipeline .gd-copy{padding:7px 10px;font-size:12px;border-radius:7px}
+.gd-control[aria-pressed=true]{border-color:var(--gd-blue);color:var(--gd-blue);background:var(--bg)}
+.gd-flow{margin:14px 0;display:grid;gap:10px;grid-template-columns:1fr 30px 1fr;align-items:stretch}
+.gd-flow-in,.gd-flow-out{display:grid;gap:8px}
+.gd-flow-arrow{align-self:center;text-align:center;color:var(--gd-blue);font-size:22px;font-weight:700}
+.gd-flow-node{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:11px 12px}
+.gd-flow-node strong{display:block;color:var(--gd-blue);font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+.gd-flow-node span{display:block;color:var(--muted);font-size:12px}
+.gd-flow-node.highlight{border-color:var(--gd-green)}
+.gd-flow-node.highlight strong{color:var(--gd-green)}
+.gd-note{border-left:3px solid var(--gd-blue);background:var(--bg);padding:10px 12px;border-radius:0 7px 7px 0;margin:13px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.gd-note strong{color:var(--text)}
+.gd-code{border:1px solid var(--line);border-radius:9px;margin:16px 0 0;overflow:hidden;background:var(--bg)}
+.gd-code summary{cursor:pointer;padding:11px 13px;color:var(--text);font-weight:650;font-size:13px}
+.gd-code-box{border-top:1px solid var(--line);position:relative;background:var(--bg)}
+.gd-code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 0;gap:8px}
+.gd-code-head span{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.gd-code pre{overflow:auto;margin:0;padding:12px 14px 15px;color:var(--gd-green);font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.gd-bottom{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.gd-bottom a{color:var(--gd-blue);font-weight:650}
+.gd-bottom .gd-downloads{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:850px){.gd-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.gd-overview,.gd-panel,.gd-bottom{padding:12px}.gd-tabs{gap:5px;padding:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.gd-pipeline .gd-tab{min-height:66px;padding:8px}.gd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-bar-row{grid-template-columns:minmax(90px,1fr) minmax(45px,1fr) minmax(70px,.8fr);gap:6px}.gd-bar-label,.gd-bar-value{font-size:11px}.gd-bar-sub{font-size:10px}.gd-flow{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:5px}.gd-flow-node{padding:8px}.gd-flow-node strong{font-size:17px}.gd-table td,.gd-table th{padding:7px 8px}}
