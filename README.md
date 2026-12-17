@@ -9,6 +9,8 @@
 [![Telegram](https://img.shields.io/badge/Telegram-Contact-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Feriet33)
 
 
+![Profile views](https://komarev.com/ghpvc/?username=RuslanRoff&style=flat-square&color=596579&label=Profile+views)
+
 [Обо мне](#обо-мне) · [Опыт](#коммерческий-опыт) · [Навыки](#технологический-стек) · [Проекты](#избранные-проекты) · [English](#about-me)
 
 </div>
