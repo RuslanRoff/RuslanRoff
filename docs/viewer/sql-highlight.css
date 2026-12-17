@@ -1,0 +1,18 @@
+/* PostgreSQL query colors; scoped to the SQL viewer. */
+:root{--sql-bg:#131e2a;--sql-fg:#e9eef5;--sql-keyword:#c8a9ff;--sql-function:#81caff;--sql-string:#a5e3ad;--sql-number:#ffca88;--sql-comment:#9cafc1;--sql-type:#95dfdd;--sql-operator:#eea8b7;--sql-punct:#aebfd0;--sql-identifier:#f2d89a}
+html[data-theme="light"]{--sql-bg:#f3f6f9;--sql-fg:#25354a;--sql-keyword:#6941a5;--sql-function:#0c5d97;--sql-string:#236d3c;--sql-number:#8d4309;--sql-comment:#5c6e80;--sql-type:#006b70;--sql-operator:#a3234d;--sql-punct:#546679;--sql-identifier:#785314}
+.sql-document .cell.code{border-radius:11px}
+.sql-document .cell.code pre.source{margin:0;border:0;border-radius:0 0 10px 10px;background:var(--sql-bg);color:var(--sql-fg);font-size:13px;line-height:1.75;padding:15px 17px;overflow-x:auto;max-width:100%;scrollbar-color:var(--line) var(--sql-bg)}
+.sql-document .source code.sql-highlighted{color:inherit;font-family:inherit;font-size:inherit;white-space:pre}
+.sql-document .sql-keyword{color:var(--sql-keyword);font-weight:650}
+.sql-document .sql-function{color:var(--sql-function)}
+.sql-document .sql-string{color:var(--sql-string)}
+.sql-document .sql-number{color:var(--sql-number)}
+.sql-document .sql-comment{color:var(--sql-comment)}
+.sql-document .sql-type{color:var(--sql-type)}
+.sql-document .sql-operator{color:var(--sql-operator)}
+.sql-document .sql-punctuation{color:var(--sql-punct)}
+.sql-document .sql-identifier{color:var(--sql-identifier)}
+.sql-document .source:focus-visible{outline-offset:-3px}
+.sql-document .cell-label{padding:9px 13px}
+@media(max-width:600px){.sql-document .cell.code pre.source{font-size:12px;padding:12px;line-height:1.7}}
