@@ -1,0 +1,225 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="SQL Sales Analytics: исходный документ, SQL-запросы и сохранённые визуализации"><title>SQL Sales Analytics · Word | Ruslan Razudalov</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="viewer.css?v=1"><script src="viewer.js?v=1" defer></script></head><body><header class="viewer-header"><nav><a target="_top" href="../cases/sql-data-analytics.html">← К описанию проекта</a><a target="_blank" rel="noopener" href="https://github.com/RuslanRoff/sql-data-analytics/blob/main/%D0%9F%D0%A0%D0%9E%D0%95%D0%9A%D0%A2%202%20SQL%20.docx">Исходник на GitHub ↗</a><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/RuslanRoff/sql-data-analytics/main/%D0%9F%D0%A0%D0%9E%D0%95%D0%9A%D0%A2%202%20SQL%20.docx">Скачать Word ↓</a></nav><h1>SQL Sales Analytics · исходный документ</h1><p>Запросы PostgreSQL, результаты исследования и визуализации.</p></header><main><aside class="notice"><strong>Оригинальный SQL-документ в режиме чтения.</strong> Запросы, авторские выводы и изображения сохранены; для их выполнения требуется исходная база PostgreSQL.</aside><div class="sql-document"><h2>динамика выручки</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>SELECT date_trunc(&#x27;month&#x27;,sd.order_date)::date as date, round(SUM(sp.price * sc.quantity * (1 - sc.discount))) AS revenue
+FROM sql.store_delivery AS sd
+lEFT JOIN sql.store_carts AS sc ON sd.order_id = sc.order_id
+LEFT JOIN sql.store_products AS sp ON sc.product_id = sp.product_id
+GROUP BY 1
+ORDER BY 1</code></pre></div><p><img src="sql-image4.webp" alt="Сохранённая визуализация из SQL-документа" loading="lazy"></p>
+<h2>выручка по категориям</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>SELECT sp.category, sp.subcategory, round(SUM(sp.price * sc.quantity * (1 - sc.discount))) AS revenue
+FROM sql.store_delivery AS sd
+lEFT JOIN sql.store_carts AS sc ON sd.order_id = sc.order_id
+LEFT JOIN sql.store_products AS sp ON sc.product_id = sp.product_id
+GROUP BY 1,2
+ORDER BY 3 DESC</code></pre></div><h2>Доля от общий выручки</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>WITH t_rev AS (
+-- Считаем общую выручку по всем товарам:
+-- цена * количество * (1 - скидка)
+SELECT
+SUM(price * quantity * (1 - discount)) AS total
+FROM sql.store_carts sc
+JOIN sql.store_products sp
+ON sc.product_id = sp.product_id
+)
+SELECT
+-- Название товара
+product_nm,
+-- Выручка по товару:
+-- суммируем стоимость всех проданных единиц с учетом скидки
+ROUND(SUM(price * quantity * (1 - discount)), 2) AS revenue,
+-- Общее количество проданных единиц товара
+SUM(quantity) AS quantity,
+-- Доля выручки товара от общей выручки всех товаров, в процентах
+ROUND(
+SUM(price * quantity * (1 - discount))
+/ (SELECT SUM(t_rev.total) FROM t_rev) * 100,
+2
+) AS percent_from_total
+FROM sql.store_carts sc
+JOIN sql.store_products sp
+ON sc.product_id = sp.product_id
+JOIN t_rev
+ON TRUE
+-- Группируем по названию товара, чтобы посчитать метрики для каждого товара отдельно
+GROUP BY 1
+-- Сортируем по выручке по убыванию
+ORDER BY 2 DESC
+-- Оставляем топ-25 товаров по выручке
+LIMIT 25;</code></pre></div><h2>выручка клиентов по категориям</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>SELECT stc.category, COUNT(distinct sd.cust_id), round(SUM(sp.price * sc.quantity * (1 - sc.discount))) AS revenue
+FROM sql.store_delivery AS sd
+LEFT JOIN sql.store_carts AS sc ON sd.order_id = sc.order_id
+left join sql.store_products AS sp ON sc.product_id = sp.product_id
+left join sql.store_customers AS stc ON sd.cust_id = stc.cust_id
+group by 1
+order by 3 desc</code></pre></div><h2>динамика новых B2B-клиентов по месяцам</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>WITH SQ AS (SELECT sc.cust_id, MIN(sd.order_date) AS first_date
+FROM sql.store_delivery AS sd
+left join sql.store_customers AS sc ON sd.cust_id = sc.cust_id
+WHERE category = &#x27;Corporate&#x27;
+GROUP BY sc.cust_id)
+SELECT date_trunc(&#x27;month&#x27;,first_date)::date as date, COUNT(cust_id) AS new_custs
+FROM SQ
+GROUP BY 1
+ORDER BY 1 ASC</code></pre></div><p><img src="sql-image1.webp" alt="Сохранённая визуализация из SQL-документа" loading="lazy"></p>
+<h2>показатели по корпоративным клиентам: какова сумма заказа, сколько товаров в заказе и сколько различных офисов, куда они доставлялись</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>WITH corporate_orders AS (
+SELECT
+sd.order_id,
+sd.cust_id,
+sd.city,
+-- Сумма заказа:
+-- суммируем стоимость всех товаров в заказе с учетом скидки
+SUM(sp.price * sc.quantity * (1 - sc.discount)) AS order_sum,
+-- Количество различных товаров в заказе
+COUNT(DISTINCT sc.product_id) AS products_per_order
+FROM sql.store_delivery sd
+JOIN sql.store_customers cu
+ON sd.cust_id = cu.cust_id
+JOIN sql.store_carts sc
+ON sd.order_id = sc.order_id
+JOIN sql.store_products sp
+ON sc.product_id = sp.product_id
+-- Берем только корпоративных клиентов
+WHERE cu.category = &#x27;Corporate&#x27;
+GROUP BY
+sd.order_id,
+sd.cust_id,
+sd.city
+),
+corporate_offices AS (
+SELECT
+sd.cust_id,
+-- Количество различных офисов корпоративного клиента:
+-- считаем по разным городам доставки
+COUNT(DISTINCT sd.city) AS offices_cnt
+FROM sql.store_delivery sd
+JOIN sql.store_customers cu
+ON sd.cust_id = cu.cust_id
+-- Берем только корпоративных клиентов
+WHERE cu.category = &#x27;Corporate&#x27;
+GROUP BY sd.cust_id
+)
+SELECT
+-- 1. Среднее количество различных товаров в заказах корпоративных клиентов
+ROUND(AVG(products_per_order), 1) AS avg_products_per_order,
+-- 2. Средняя сумма заказов у корпоративных клиентов
+ROUND(AVG(order_sum), 1) AS avg_order_sum,
+-- 3. Среднее количество различных офисов у корпоративных клиентов
+ROUND((SELECT AVG(offices_cnt) FROM corporate_offices), 1) AS avg_offices_per_customer
+FROM corporate_orders;</code></pre></div><p><mark>ответы:</mark></p>
+<ul>
+<li><p><mark>В среднем различных товаров в заказах у корпоративных
+клиентов: 2,0</mark></p></li>
+<li><p><mark>Средняя сумма заказов у корпоративных клиентов:
+285,9</mark></p></li>
+<li><p><mark>Среднее количество различных офисов у корпоративных
+клиентов: 5,9</mark></p></li>
+</ul>
+<p><mark>Выводы:</mark></p>
+<p><mark>Корпоративные клиенты в среднем покупают мало разных товаров за
+один заказ — всего около 2 позиций. Это значит, что их заказы чаще
+выглядят как точечные или узкие закупки, а не как крупные комплексные
+поставки.</mark></p>
+<p><mark>При этом средняя сумма заказа 285,9 показывает, что даже при
+небольшом количестве позиций корпоративный заказ даёт заметную выручку.
+Вероятно, корпоративные клиенты покупают либо более дорогие товары, либо
+берут несколько единиц одной и той же позиции.</mark></p>
+<p><mark>Среднее число офисов 5,9 — очень важный сигнал. Это говорит о
+том, что корпоративные клиенты часто работают не с одной точкой, а сразу
+с несколькими офисами или филиалами. Значит, для них особенно важны
+логистика, управление адресами доставки и удобство централизованных
+закупок.</mark></p>
+<p><mark>Рекомендации:</mark></p>
+<p><mark>Стоит развивать специальный B2B-сервис для корпоративных
+клиентов: персональные условия, отдельные предложения, сопровождение
+менеджером.</mark></p>
+<p><mark>Полезно стимулировать рост числа товаров в одном заказе. Для
+этого подойдут:</mark></p>
+<ul>
+<li><p><mark>подборки сопутствующих товаров,</mark></p></li>
+<li><p><mark>готовые наборы для офиса,</mark></p></li>
+<li><p><mark>рекомендации “с этим товаром часто
+заказывают”.</mark></p></li>
+</ul>
+<p><mark>Для клиентов с несколькими офисами стоит упростить процесс
+закупок:</mark></p>
+<ul>
+<li><p><mark>добавить удобное управление несколькими
+адресами,</mark></p></li>
+<li><p><mark>сделать шаблоны повторных заказов,</mark></p></li>
+<li><p><mark>предусмотреть единые условия доставки и документооборота
+для всех филиалов.</mark></p></li>
+</ul>
+<p><mark>Также имеет смысл выделить сегмент многоофисных корпоративных
+клиентов как приоритетный: они потенциально более ценные и могут давать
+стабильную повторную выручку.</mark></p>
+<p><mark>Итоговый смысл такой: корпоративные клиенты покупают не широкий
+набор товаров, но часто работают через несколько офисов, поэтому
+основной потенциал роста — в развитии B2B-сервиса, логистики и механик
+допродаж.</mark></p>
+<h2>доля заказов выполняется в срок по каждой категории.</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>SELECT ship_mode, COUNT(order_id), sum(case
+when ship_mode = &#x27;Standard Class&#x27; AND (ship_date - order_date) &gt; 6 then 1
+when ship_mode = &#x27;Second Class&#x27; AND (ship_date - order_date) &gt; 4 then 1
+when ship_mode = &#x27;First Class&#x27; AND (ship_date - order_date) &gt; 3 then 1
+when ship_mode = &#x27;Same Day&#x27; AND (ship_date - order_date) &gt; 0 then 1
+else 0 END) as late_orders_cnt,
+round((COUNT(order_id)-sum(case
+when ship_mode = &#x27;Standard Class&#x27; AND (ship_date - order_date) &gt; 6 then 1
+when ship_mode = &#x27;Second Class&#x27; AND (ship_date - order_date) &gt; 4 then 1
+when ship_mode = &#x27;First Class&#x27; AND (ship_date - order_date) &gt; 3 then 1
+when ship_mode = &#x27;Same Day&#x27; AND (ship_date - order_date) &gt; 0 then 1
+else 0 END))::numeric/COUNT(order_id)*100,2) as success
+FROM sql.store_delivery
+group by 1
+order by 4</code></pre></div><h2>доля заказов, отправленных вторым классом, которые были доставлены с опозданием</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>SELECT
+DATE_TRUNC(&#x27;quarter&#x27;, order_date)::date AS quarter,
+ROUND(
+SUM(
+CASE
+WHEN ship_date - order_date &gt; 4 THEN 1
+ELSE 0
+END
+)::numeric / COUNT(order_id) * 100,
+2
+) AS late_orders_share
+FROM sql.store_delivery
+WHERE ship_mode = &#x27;Second Class&#x27;
+GROUP BY 1
+ORDER BY 1;</code></pre></div><p><img src="sql-image3.webp" alt="Сохранённая визуализация из SQL-документа" loading="lazy"><strong><mark>Заказы второго
+класса доставляются с опозданием на постоянной основе. Проблема не
+ограничена одним периодом, а носит устойчивый характер, хотя
+интенсивность опозданий меняется от квартала к
+кварталу.</mark></strong></p>
+<p><mark>Рекомендация:<br>
+стоит искать не разовый сбой, а <strong>устойчивые причины</strong> —
+например, особенности логистики Second Class, перегрузку складов,
+сезонность или слабые места у перевозчиков.</mark></p>
+<h2>количество доставок по штатам</h2><div class="cell code"><div class="cell-label"><span>SQL-запрос</span><button type="button" class="copy-code" data-copy>Копировать код</button></div><pre class="source"><code>SELECT
+state,
+COUNT(order_id) AS deliveries_cnt
+FROM sql.store_delivery
+GROUP BY state
+ORDER BY deliveries_cnt DESC;</code></pre></div><p><img src="sql-image2.webp" alt="Сохранённая визуализация из SQL-документа" loading="lazy"><mark>Наиболее перспективный
+штат для открытия офлайн-магазина — California.</mark></p>
+<p><mark>Почему:</mark></p>
+<ul>
+<li><p><mark>именно в California зафиксировано максимальное количество
+доставок — 1 021;</mark></p></li>
+<li><p><mark>это почти в 2 раза больше, чем у следующего штата, New York
+(562);</mark></p></li>
+<li><p><mark>высокий объём доставок означает наибольший текущий
+спрос;</mark></p></li>
+<li><p><mark>открытие магазина в таком штате потенциально:</mark></p>
+<ul>
+<li><p><mark>снизит сроки доставки,</mark></p></li>
+<li><p><mark>сократит логистические расходы,</mark></p></li>
+<li><p><mark>даст доступ к самой большой клиентской
+базе.</mark></p></li>
+</ul></li>
+</ul>
+<p><mark>Вывод можно сформулировать так:</mark></p>
+<p><mark>California — наиболее перспективный штат для открытия
+офлайн-магазина, потому что туда совершается больше всего доставок. Это
+говорит о высоком спросе и наибольшем потенциале для снижения издержек
+на доставку и роста продаж.</mark></p>
+<p><mark>Небольшая оговорка:<br>
+если склад уже находится в Texas, то Texas тоже можно
+рассмат<strong>ривать как сильный вариант, но по чистому критерию
+количества доставок California выглядит
+приоритетнее.</strong></mark></p>
+</div></main><footer><a target="_top" href="../cases/sql-data-analytics.html">← Вернуться к кейсу</a> · Ruslan Razudalov</footer></body></html>
