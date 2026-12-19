@@ -41,7 +41,7 @@
     const pathname = url.pathname.toLowerCase(), host = url.hostname;
     const context = caseSlug ? {project:caseSlug} : viewerSlug ? {material:viewerSlug} : {};
     if (/ruslan_razudalov_data_analyst\.pdf$/i.test(pathname)) {
-      goal("resume_click", context); return;
+      goal("resume_click", {...context, placement:link.dataset.resumePlacement || "other"}); return;
     }
     if (link.hash === "#file-preview" && caseSlug) {
       goal("material_open", context); return;
